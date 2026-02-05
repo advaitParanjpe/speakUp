@@ -51,12 +51,16 @@ quantized_model, quantization_info = mct.ptq.keras_post_training_quantization(
     core_config=ptq_config,
     target_platform_capabilities=tpc)
 
+# Save the quantized model as a .keras file (instead of .tflite)
+quantized_model.save('quantized_model.keras')  # Save as .keras file
+
+
 # Export the quantized model
-mct.exporter.keras_export_model(model=quantized_model, save_model_path=MODEL_PATH)
+#mct.exporter.keras_export_model(model=quantized_model, save_model_path=MODEL_PATH)
 
-converter = tf.lite.TFLiteConverter.from_saved_model("models/")
-tflite_model = converter.convert()
+#converter = tf.lite.TFLiteConverter.from_saved_model("models/")
+#tflite_model = converter.convert()
 
-with open("model_quantized.tflite", "wb") as f:
-    f.write(tflite_model)
+#with open("model_quantized.tflite", "wb") as f:
+    #f.write(tflite_model)
 
